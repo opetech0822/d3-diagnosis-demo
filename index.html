@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>D3 運命の人診断</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo .subtitle {
+            font-size: 14px;
+            color: #888;
+            margin-top: 8px;
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            text-align: center;
+            margin: 24px 0;
+        }
+
+        .hero-text {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .hero-text h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .hero-text p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+            margin-top: 12px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .progress-step {
+            flex: 1;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            transition: background 0.3s ease;
+        }
+
+        .progress-step.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Question Styles */
+        .question-number {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: block;
+            padding: 16px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        /* Birthday Input */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            text-align: center;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .zodiac-result {
+            text-align: center;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 12px;
+            margin-top: 16px;
+        }
+
+        .zodiac-icon {
+            font-size: 48px;
+        }
+
+        .zodiac-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+            margin-top: 8px;
+        }
+
+        /* Palm Reading */
+        .palm-upload {
+            border: 3px dashed #e0e0e0;
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .palm-upload:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .palm-upload.has-image {
+            padding: 20px;
+        }
+
+        .palm-upload-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .palm-upload-text {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .palm-preview {
+            max-width: 200px;
+            border-radius: 12px;
+        }
+
+        #palmInput {
+            display: none;
+        }
+
+        /* Loading Screen */
+        .loading-content {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid #e0e0e0;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 24px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .loading-subtext {
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Result Screen */
+        .result-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .result-header h2 {
+            font-size: 20px;
+            color: #333;
+        }
+
+        .portrait-container {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .portrait {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .portrait-label {
+            font-size: 14px;
+            color: #888;
+            margin-top: 12px;
+        }
+
+        .score-section {
+            text-align: center;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .score-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .score-value {
+            font-size: 56px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .score-rank {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .certificate {
+            border: 3px solid #667eea;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        }
+
+        .certificate-badge {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .certificate-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .certificate-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-d3 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-share {
+            background: #1DA1F2;
+            color: white;
+        }
+
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .share-buttons .btn {
+            flex: 1;
+            padding: 14px 16px;
+            font-size: 14px;
+        }
+
+        /* Info Form */
+        .form-section {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+        }
+
+        /* Traits */
+        .traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .trait {
+            padding: 8px 16px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 50px;
+            font-size: 13px;
+            color: #667eea;
+        }
+
+        .partner-traits {
+            margin-top: 16px;
+            padding: 16px;
+            background: #f9f9f9;
+            border-radius: 12px;
+        }
+
+        .partner-traits-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Screen 1: Start -->
+        <div class="screen active" id="screen-start">
+            <div class="card">
+                <div class="logo">
+                    <h1>D3</h1>
+                    <div class="subtitle">審査制マッチングアプリ</div>
+                </div>
+                <div class="hero-icon">🔮</div>
+                <div class="hero-text">
+                    <h2>運命の人の顔診断</h2>
+                    <p>あなたの恋愛タイプを診断して、<br>運命の相手の顔をAIが描きます</p>
+                </div>
+                <button class="btn btn-primary" onclick="startDiagnosis()">
+                    診断をはじめる ✨
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 2-6: Questions -->
+        <div class="screen" id="screen-q1">
+            <div class="card">
+                <div class="progress-bar">
+                    <div class="progress-step active"></div>
+                    <div class="progress-step"></div>
+                    <div class="progress-step"></div>
+                    <div class="progress-step"></div>
+                    <div class="progress-step"></div>
+                </div>
+                <div class="question-number">Q1 / 5</div>
+                <div class="question-text">デートで一番重視するのは？</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 1, 'conversation')">💬 会話が楽しいこと</div>
+                    <div class="option" onclick="selectOption(this, 1, 'atmosphere')">🌙 雰囲気の良いお店</div>
+                    <div class="option" onclick="selectOption(this, 1, 'care')">💝 相手の気遣い</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-q2">
+            <div class="card">
+                <div class="progress-bar">
+                    <div class="progress-step active"></div>
+                    <div class="progress-step active"></div>
+                    <div class="progress-step"></div>
+                    <div class="progress-step"></div>
+                    <div class="progress-step"></div>
+                </div>
+                <div class="question-number">Q2 / 5</div>
+                <div class="question-text">理想の連絡頻度は？</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 2, 'daily')">📱 毎日連絡したい</div>
+                    <div class="option" onclick="selectOption(this, 2, 'weekly')">💌 週1〜2回でOK</div>
+                    <div class="option" onclick="selectOption(this, 2, 'free')">🕊️ お互い自由に</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-q3">
+            <div class="card">
+                <div class="progress-bar">
+                    <div class="progress-step active"></div>
+                    <div class="progress-step active"></div>
+                    <div class="progress-step active"></div>
+                    <div class="progress-step"></div>
+                    <div class="progress-step"></div>
+                </div>
+                <div class="question-number">Q3 / 5</div>
+                <div class="question-text">恋人に求める条件TOP1は？</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 3, 'kindness')">🤗 優しさ・思いやり</div>
+                    <div class="option" onclick="selectOption(this, 3, 'finance')">💰 経済力・安定感</div>
+                    <div class="option" onclick="selectOption(this, 3, 'looks')">✨ ルックス</div>
+                    <div class="option" onclick="selectOption(this, 3, 'values')">🎯 価値観が合う</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-q4">
+            <div class="card">
+                <div class="progress-bar">
+                    <div class="progress-step active"></div>
+                    <div class="progress-step active"></div>
+                    <div class="progress-step active"></div>
+                    <div class="progress-step active"></div>
+                    <div class="progress-step"></div>
+                </div>
+                <div class="question-number">Q4 / 5</div>
+                <div class="question-text">付き合うまでに会いたい回数は？</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 4, 'quick')">⚡ 1〜2回でピンと来たら</div>
+                    <div class="option" onclick="selectOption(this, 4, 'normal')">☕ 3〜5回は会いたい</div>
+                    <div class="option" onclick="selectOption(this, 4, 'careful')">🔍 じっくり見極めたい</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-q5">
+            <div class="card">
+                <div class="progress-bar">
+                    <div class="progress-step active"></div>
+                    <div class="progress-step active"></div>
+                    <div class="progress-step active"></div>
+                    <div class="progress-step active"></div>
+                    <div class="progress-step active"></div>
+                </div>
+                <div class="question-number">Q5 / 5</div>
+                <div class="question-text">今夜の相席、どうなりたい？</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 5, 'exchange')">📲 連絡先交換したい！</div>
+                    <div class="option" onclick="selectOption(this, 5, 'enjoy')">🍻 楽しく飲めればOK</div>
+                    <div class="option" onclick="selectOption(this, 5, 'destiny')">💫 運命の人に会いたい</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 7: Birthday -->
+        <div class="screen" id="screen-birthday">
+            <div class="card">
+                <div class="question-text">生年月日を教えてください 🎂</div>
+                <div class="input-group">
+                    <div class="input-row">
+                        <input type="number" class="input-field" id="birthYear" placeholder="1995" min="1950" max="2010">
+                        <input type="number" class="input-field" id="birthMonth" placeholder="3" min="1" max="12">
+                        <input type="number" class="input-field" id="birthDay" placeholder="15" min="1" max="31">
+                    </div>
+                </div>
+                <div class="zodiac-result" id="zodiacResult" style="display: none;">
+                    <div class="zodiac-icon" id="zodiacIcon"></div>
+                    <div class="zodiac-name" id="zodiacName"></div>
+                </div>
+                <button class="btn btn-primary" onclick="submitBirthday()" style="margin-top: 20px;">
+                    次へ進む
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 8: Palm Reading -->
+        <div class="screen" id="screen-palm">
+            <div class="card">
+                <div class="question-text">左手の手相を撮影 🖐️</div>
+                <p style="font-size: 14px; color: #666; margin-bottom: 20px;">
+                    恋愛線を診断します。<br>手のひらを撮影してください。
+                </p>
+                <div class="palm-upload" id="palmUpload" onclick="document.getElementById('palmInput').click()">
+                    <div class="palm-upload-icon">📷</div>
+                    <div class="palm-upload-text">タップして撮影 / 画像を選択</div>
+                </div>
+                <input type="file" id="palmInput" accept="image/*" capture="environment" onchange="handlePalmUpload(this)">
+                <button class="btn btn-primary" id="palmNext" onclick="goToInfo()" style="display: none;">
+                    次へ進む
+                </button>
+                <button class="btn btn-secondary" onclick="skipPalm()">
+                    スキップする
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 9: Info -->
+        <div class="screen" id="screen-info">
+            <div class="card">
+                <div class="question-text">あと少し！基本情報 📝</div>
+                <p style="font-size: 14px; color: #666; margin-bottom: 20px;">
+                    D3審査に必要な情報です
+                </p>
+                <div class="form-section">
+                    <label class="form-label">ニックネーム</label>
+                    <input type="text" class="form-input" id="nickname" placeholder="あなたの呼び名">
+                </div>
+                <div class="form-section">
+                    <label class="form-label">居住エリア</label>
+                    <select class="form-select" id="area">
+                        <option value="">選択してください</option>
+                        <option value="tokyo">東京都</option>
+                        <option value="kanagawa">神奈川県</option>
+                        <option value="chiba">千葉県</option>
+                        <option value="saitama">埼玉県</option>
+                        <option value="other">その他</option>
+                    </select>
+                </div>
+                <div class="form-section">
+                    <label class="form-label">職業</label>
+                    <select class="form-select" id="occupation">
+                        <option value="">選択してください</option>
+                        <option value="office">会社員</option>
+                        <option value="civil">公務員</option>
+                        <option value="self">自営業</option>
+                        <option value="medical">医療系</option>
+                        <option value="it">IT・エンジニア</option>
+                        <option value="creative">クリエイティブ</option>
+                        <option value="service">サービス業</option>
+                        <option value="other">その他</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="submitInfo()">
+                    診断結果を見る 🔮
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 10: Loading -->
+        <div class="screen" id="screen-loading">
+            <div class="card">
+                <div class="loading-content">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text" id="loadingText">診断中...</div>
+                    <div class="loading-subtext" id="loadingSubtext">あなたの運命の人を分析しています</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 11: Result -->
+        <div class="screen" id="screen-result">
+            <div class="card">
+                <div class="result-header">
+                    <h2>🔮 診断結果</h2>
+                </div>
+
+                <div class="portrait-container">
+                    <div class="portrait" id="portraitImage">👤</div>
+                    <div class="portrait-label">運命の人の似顔絵</div>
+                    <div class="traits" id="partnerTraits"></div>
+                </div>
+
+                <div class="score-section">
+                    <div class="score-label">あなたの恋愛偏差値</div>
+                    <div class="score-value" id="scoreValue">72</div>
+                    <div class="score-rank" id="scoreRank">👑 上位15% 恋愛クイーン</div>
+                </div>
+
+                <div class="certificate">
+                    <div class="certificate-badge">💎</div>
+                    <div class="certificate-title">D3審査 合格証明書</div>
+                    <div class="certificate-text">
+                        おめでとうございます！<br>
+                        あなたはD3の審査基準を<br>
+                        クリアしました
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <button class="btn btn-d3" onclick="openD3()">
+                        💕 D3審査合格した男性を見る
+                    </button>
+                    <div class="share-buttons">
+                        <button class="btn btn-share" onclick="shareTwitter()">
+                            𝕏 シェア
+                        </button>
+                        <button class="btn btn-instagram" onclick="shareInstagram()">
+                            📸 Insta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let answers = {};
+        let birthday = {};
+        let userInfo = {};
+
+        // Zodiac signs
+        const zodiacSigns = [
+            { name: '山羊座', icon: '♑', start: [12, 22], end: [1, 19] },
+            { name: '水瓶座', icon: '♒', start: [1, 20], end: [2, 18] },
+            { name: '魚座', icon: '♓', start: [2, 19], end: [3, 20] },
+            { name: '牡羊座', icon: '♈', start: [3, 21], end: [4, 19] },
+            { name: '牡牛座', icon: '♉', start: [4, 20], end: [5, 20] },
+            { name: '双子座', icon: '♊', start: [5, 21], end: [6, 21] },
+            { name: '蟹座', icon: '♋', start: [6, 22], end: [7, 22] },
+            { name: '獅子座', icon: '♌', start: [7, 23], end: [8, 22] },
+            { name: '乙女座', icon: '♍', start: [8, 23], end: [9, 22] },
+            { name: '天秤座', icon: '♎', start: [9, 23], end: [10, 23] },
+            { name: '蠍座', icon: '♏', start: [10, 24], end: [11, 22] },
+            { name: '射手座', icon: '♐', start: [11, 23], end: [12, 21] }
+        ];
+
+        // Partner portraits
+        const portraits = ['👨‍💼', '👨‍⚕️', '👨‍🎨', '🧑‍💻', '👨‍🍳', '🧔'];
+        const partnerTraitSets = [
+            ['知的', '誠実', '穏やか'],
+            ['情熱的', 'リーダーシップ', '行動力'],
+            ['優しい', '思いやり', '包容力'],
+            ['ユーモア', 'クリエイティブ', '自由'],
+            ['安定感', '堅実', '家庭的']
+        ];
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function startDiagnosis() {
+            showScreen('screen-q1');
+        }
+
+        function selectOption(element, questionNum, value) {
+            // Remove selected from siblings
+            element.parentNode.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            answers[`q${questionNum}`] = value;
+
+            // Auto advance after delay
+            setTimeout(() => {
+                if (questionNum < 5) {
+                    showScreen(`screen-q${questionNum + 1}`);
+                } else {
+                    showScreen('screen-birthday');
+                }
+            }, 300);
+        }
+
+        function getZodiac(month, day) {
+            for (let sign of zodiacSigns) {
+                if (sign.start[0] === 12 && sign.end[0] === 1) {
+                    if ((month === 12 && day >= sign.start[1]) || (month === 1 && day <= sign.end[1])) {
+                        return sign;
+                    }
+                } else {
+                    if ((month === sign.start[0] && day >= sign.start[1]) || 
+                        (month === sign.end[0] && day <= sign.end[1])) {
+                        return sign;
+                    }
+                }
+            }
+            return zodiacSigns[0];
+        }
+
+        function submitBirthday() {
+            const year = document.getElementById('birthYear').value;
+            const month = parseInt(document.getElementById('birthMonth').value);
+            const day = parseInt(document.getElementById('birthDay').value);
+
+            if (!year || !month || !day) {
+                alert('生年月日を入力してください');
+                return;
+            }
+
+            birthday = { year, month, day };
+            const zodiac = getZodiac(month, day);
+            
+            document.getElementById('zodiacIcon').textContent = zodiac.icon;
+            document.getElementById('zodiacName').textContent = zodiac.name;
+            document.getElementById('zodiacResult').style.display = 'block';
+
+            setTimeout(() => {
+                showScreen('screen-palm');
+            }, 1000);
+        }
+
+        function handlePalmUpload(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const upload = document.getElementById('palmUpload');
+                    upload.innerHTML = `<img src="${e.target.result}" class="palm-preview">`;
+                    upload.classList.add('has-image');
+                    document.getElementById('palmNext').style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function goToInfo() {
+            showScreen('screen-info');
+        }
+
+        function skipPalm() {
+            showScreen('screen-info');
+        }
+
+        function submitInfo() {
+            userInfo = {
+                nickname: document.getElementById('nickname').value,
+                area: document.getElementById('area').value,
+                occupation: document.getElementById('occupation').value
+            };
+
+            showScreen('screen-loading');
+            simulateLoading();
+        }
+
+        function simulateLoading() {
+            const messages = [
+                ['恋愛タイプを分析中...', 'あなたの回答を解析しています'],
+                ['相性の良いタイプを計算中...', '星座との相性も考慮中'],
+                ['手相を解析中...', '恋愛線を読み取っています'],
+                ['運命の人をスケッチ中...', 'AIが似顔絵を生成しています'],
+                ['最終診断中...', 'もう少しお待ちください']
+            ];
+
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i < messages.length) {
+                    document.getElementById('loadingText').textContent = messages[i][0];
+                    document.getElementById('loadingSubtext').textContent = messages[i][1];
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    showResult();
+                }
+            }, 800);
+        }
+
+        function showResult() {
+            // Calculate score (60-85 range)
+            const baseScore = 60;
+            const bonusPoints = Object.values(answers).length * 4;
+            const randomBonus = Math.floor(Math.random() * 10);
+            const score = Math.min(85, baseScore + bonusPoints + randomBonus);
+
+            // Determine rank
+            let rank, rankEmoji;
+            if (score >= 80) {
+                rank = '上位5% 恋愛マスター';
+                rankEmoji = '👑';
+            } else if (score >= 70) {
+                rank = '上位15% 恋愛クイーン';
+                rankEmoji = '👑';
+            } else if (score >= 60) {
+                rank = '上位30% 恋愛エリート';
+                rankEmoji = '✨';
+            } else {
+                rank = '恋愛力UP中';
+                rankEmoji = '💪';
+            }
+
+            document.getElementById('scoreValue').textContent = score;
+            document.getElementById('scoreRank').textContent = `${rankEmoji} ${rank}`;
+
+            // Random portrait
+            const portraitIndex = Math.floor(Math.random() * portraits.length);
+            document.getElementById('portraitImage').textContent = portraits[portraitIndex];
+
+            // Random traits
+            const traitsIndex = Math.floor(Math.random() * partnerTraitSets.length);
+            const traitsHtml = partnerTraitSets[traitsIndex].map(t => `<span class="trait">${t}</span>`).join('');
+            document.getElementById('partnerTraits').innerHTML = traitsHtml;
+
+            showScreen('screen-result');
+        }
+
+        function openD3() {
+            alert('D3アプリを開きます（デモ）');
+            // window.location.href = 'https://d3app.com';
+        }
+
+        function shareTwitter() {
+            const score = document.getElementById('scoreValue').textContent;
+            const rank = document.getElementById('scoreRank').textContent;
+            const text = encodeURIComponent(`🔮 D3恋愛偏差値診断やってみた！\n\n私の恋愛偏差値は ${score} でした！\n${rank}\n\n運命の人はこんな顔らしい...\n\n▶︎ あなたも診断してみる`);
+            window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+        }
+
+        function shareInstagram() {
+            alert('結果画像をスクリーンショットしてInstagramにシェアしてください 📸');
+        }
+
+        // Birthday input auto-focus
+        document.getElementById('birthYear')?.addEventListener('input', function() {
+            if (this.value.length === 4) {
+                document.getElementById('birthMonth').focus();
+            }
+        });
+
+        document.getElementById('birthMonth')?.addEventListener('input', function() {
+            if (this.value.length === 2 || parseInt(this.value) > 1) {
+                document.getElementById('birthDay').focus();
+            }
+        });
+    </script>
+</body>
+</html>
