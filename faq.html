@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>よくある質問 | D³（ディースリー）- 食事デート特化マッチングアプリ</title>
+    <meta name="description" content="D³（ディースリー）は、マッチングアプリと相席ラウンジが融合した安全な出会いアプリ。「今日会いたい」同士を効率的にマッチング。Pairs、タップル、Omiaiと違い食事デートに特化。会える確率が高く面倒な日程調整も不要。18歳以上限定で身分証確認済みユーザーのみの安全な環境でお相手探しができます。">
+    
+    <!-- Schema.org 構造化データ -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "D³は本当に安全なマッチングアプリですか？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "はい、D³は業界最高水準の安全対策を実施しています。18歳以上限定、身分証による本人確認必須、24時間365日の監視体制、悪質ユーザーの即時排除システムを導入。インターネット異性紹介事業届出済み（受理番号：30170030000）で法的にも適正運営されています。"
+                }
+            },
+            {
+                "@type": "Question", 
+                "name": "D³の料金プランを教えてください",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "D³は無料でダウンロード・登録可能です。基本機能は無料で利用でき、プレミアム機能は月額3,900円から。他社比較：Pairs（3,700円）、タップル（3,700円）、Omiai（4,800円）。食事デート特化機能とお店予約サービス込みでコストパフォーマンス抜群です。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "「今日会いたい」機能とは何ですか？",
+                "acceptedAnswer": {
+                    "@type": "Answer", 
+                    "text": "D³独自の機能で、同日中にデートしたい人同士をリアルタイムでマッチングします。従来のマッチングアプリは数日〜数週間メッセージ交換が必要ですが、D³なら当日出会い可能。忙しい現代人に最適で、マッチング後平均2時間以内にデートが決まります。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "食事デート機能の仕組みを教えてください",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "D³はお店選び・予約・日程調整を全て自動化します。①マッチング後、アプリがあなたの好みとお相手の希望を分析②最適なレストランを自動選定③予約まで完了④当日は指定時間に現地集合するだけ。面倒な「どこで何を食べるか」の調整が一切不要で、純粋に出会いに集中できます。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "相席ラウンジ「ORIENTAL LOUNGE」との違いは？", 
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "D³アプリは事前マッチング型、ORIENTAL LOUNGEは偶然の出会い型です。アプリは好みの相手を選んでからデート、ラウンジは友達と行って偶然素敵な人と出会う場所。両方を使い分けることで「計画的な出会い」と「偶然の出会い」両方を楽しめ、出会いの幅が格段に広がります。"
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "マッチングしない場合の改善方法は？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "以下を見直してください：①写真を自然な笑顔の清潔感ある画像に変更②プロフィール文で趣味・価値観を具体的に記載③「今日会いたい」機能を積極活用④ログイン頻度を上げて活動度をアピール⑤いいね!の送信相手を広げる。D³は食事デート特化なので「美食好き」「新しいお店開拓」等の趣味をアピールすると効果的です。"
+                }
+            }
+        ]
+    }
+    </script>
+    
+    <!-- CSS スタイル -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            padding: 40px 20px;
+            border-radius: 12px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+        
+        .search-box {
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 50px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+        
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .category-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+        }
+        
+        .faq-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 4px solid #ff6b6b;
+            font-weight: 600;
+        }
+        
+        .faq-item {
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            background: white;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+        
+        .faq-question:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .faq-question.active {
+            background-color: #fff5f5;
+            color: #ff6b6b;
+        }
+        
+        .question-text {
+            flex-grow: 1;
+        }
+        
+        .toggle-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        
+        .faq-question.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+        }
+        
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 20px;
+        }
+        
+        .faq-answer p {
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            color: white;
+        }
+        
+        .cta-section h2 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .related-links {
+            margin-top: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .related-links h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .related-links ul {
+            list-style: none;
+        }
+        
+        .related-links li {
+            margin-bottom: 8px;
+        }
+        
+        .related-links a {
+            color: #ff6b6b;
+            text-decoration: none;
+        }
+        
+        .related-links a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header .subtitle {
+                font-size: 1rem;
+            }
+            
+            .category-nav {
+                flex-direction: column;
+            }
+            
+            .category-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ヘッダー部分 -->
+        <header class="header">
+            <h1>よくある質問</h1>
+            <p class="subtitle">
+                D³（ディースリー）は、マッチングアプリと相席ラウンジが融合した安全な出会いアプリです。「今日会いたい」同士を効率的にマッチング。Pairs、タップル、Omiaiと違い、食事デートに特化。会える確率が高く、面倒な日程調整も不要。18歳以上限定で身分証確認済みユーザーのみ。
+            </p>
+        </header>
+        
+        <!-- 検索ボックス -->
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="質問を検索してください（例：安全、料金、使い方）" id="searchInput">
+        </div>
+        
+        <!-- カテゴリナビゲーション -->
+        <div class="category-nav">
+            <button class="category-btn active" data-category="all">すべて</button>
+            <button class="category-btn" data-category="safety">🔒 安全性</button>
+            <button class="category-btn" data-category="usage">📱 使い方</button>
+            <button class="category-btn" data-category="pricing">💳 料金</button>
+            <button class="category-btn" data-category="dating">🍽️ 食事デート</button>
+            <button class="category-btn" data-category="matching">❤️ マッチング</button>
+            <button class="category-btn" data-category="trouble">🚨 トラブル</button>
+        </div>
+        
+        <!-- FAQ セクション：安全性 -->
+        <section class="faq-section" data-category="safety">
+            <h2 class="section-title">🔒 安全性・セーフティ</h2>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">D³は本当に安全なマッチングアプリですか？</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>はい、D³は<span class="highlight">業界最高水準の安全対策</span>を実施しています。</p>
+                    <p>• <strong>18歳以上限定</strong>：高校生は利用不可<br>
+                    • <strong>身分証による本人確認必須</strong>：免許証・保険証等で年齢・本人確認<br>
+                    • <strong>24時間365日の監視体制</strong>：AIと人力による二重チェック<br>
+                    • <strong>悪質ユーザーの即時排除</strong>：通報から24時間以内に対応<br>
+                    • <strong>インターネット異性紹介事業届出済み</strong>（受理番号：30170030000）</p>
+                    <p>法的にも適正運営されており、他の大手マッチングアプリ（Pairs、Omiai等）と同等以上の安全基準を満たしています。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">身分証確認は必須ですか？どんな書類が使えますか？</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>はい、<span class="highlight">身分証確認は必須</span>です。以下の公的身分証明書をご利用いただけます：</p>
+                    <p>• 運転免許証<br>
+                    • 健康保険証<br>
+                    • パスポート<br>
+                    • 住民基本台帳カード<br>
+                    • マイナンバーカード（写真面のみ）</p>
+                    <p>確認は通常<strong>30分〜2時間</strong>で完了し、確認後すぐに全ての機能をご利用いただけます。個人情報は暗号化して厳重管理し、目的外使用は一切ありません。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">怪しいユーザーに遭遇した場合の対処法は？</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>以下の手順で即座に対応してください：</p>
+                    <p><strong>1. 即座にブロック</strong>：相手のプロフィールページから「ブロック」<br>
+                    <strong>2. 通報</strong>：「違反を報告」から詳細を記載して送信<br>
+                    <strong>3. 証拠保存</strong>：不適切なメッセージはスクリーンショット保存<br>
+                    <strong>4. カスタマーサポートに連絡</strong>：緊急時は24時間対応</p>
+                    <p>D³は<span class="highlight">通報から24時間以内に調査</span>し、悪質と判断された場合は即時アカウント停止処分を行います。あなたの安全を最優先に運営しています。</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ セクション：使い方 -->
+        <section class="faq-section" data-category="usage">
+            <h2 class="section-title">📱 アプリの使い方・基本操作</h2>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">D³の基本的な使い方を教えてください</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>D³は<span class="highlight">5つのステップ</span>で簡単に始められます：</p>
+                    <p><strong>Step 1</strong>：アプリダウンロード（iOS/Android対応）<br>
+                    <strong>Step 2</strong>：プロフィール作成（写真・自己紹介文・趣味等）<br>
+                    <strong>Step 3</strong>：身分証確認（30分〜2時間で完了）<br>
+                    <strong>Step 4</strong>：お相手を探す（「今日会いたい」機能活用）<br>
+                    <strong>Step 5</strong>：マッチング成立後、自動でお店予約→デート</p>
+                    <p>従来のマッチングアプリと違い、<strong>面倒なメッセージ交換や日程調整は一切不要</strong>。純粋に出会いに集中できます。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">プロフィール写真はどんなものが良いですか？</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p><span class="highlight">清潔感のある自然な笑顔</span>が最も効果的です：</p>
+                    <p><strong>◯ 推奨写真</strong><br>
+                    • 自然な笑顔（歯が見える笑顔は好印象）<br>
+                    • 清潔感のある服装（カジュアルでもOK）<br>
+                    • 明るい場所で撮影（屋外や明るい室内）<br>
+                    • 顔がはっきり写っている<br>
+                    • 趣味や特技が分かる写真（料理、スポーツ等）</p>
+                    <p><strong>× 避けるべき写真</strong><br>
+                    • 暗い場所での撮影<br>
+                    • 加工しすぎた写真<br>
+                    • 複数人が写っている（本人特定困難）<br>
+                    • 顔が隠れている（マスク、サングラス等）</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ セクション：料金 -->
+        <section class="faq-section" data-category="pricing">
+            <h2 class="section-title">💳 料金・課金・解約方法</h2>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">D³の料金プランを教えてください</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>D³は<span class="highlight">無料でダウンロード・登録</span>可能で、基本機能も無料でご利用いただけます。</p>
+                    <p><strong>無料機能</strong><br>
+                    • プロフィール作成・閲覧<br>
+                    • お相手検索<br>
+                    • いいね!送信（月10回まで）<br>
+                    • マッチング機能</p>
+                    <p><strong>プレミアム機能（月額3,900円〜）</strong><br>
+                    • いいね!無制限<br>
+                    • 「今日会いたい」機能<br>
+                    • お店予約サービス<br>
+                    • メッセージ無制限<br>
+                    • 足跡機能</p>
+                    <p><strong>他社比較</strong>：Pairs（3,700円）、タップル（3,700円）、Omiai（4,800円）<br>
+                    食事デート特化機能とお店予約サービス込みで<span class="highlight">コストパフォーマンス抜群</span>です。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">解約・退会方法を教えてください</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p><strong>有料プラン解約</strong>と<strong>アカウント削除</strong>は別手続きです。</p>
+                    <p><strong>有料プラン解約手順</strong><br>
+                    1. アプリ内「設定」→「アカウント管理」<br>
+                    2. 「有料プラン管理」→「解約手続き」<br>
+                    3. 解約理由選択→「解約確定」<br>
+                    ※次回更新日まで機能利用可能</p>
+                    <p><strong>アカウント削除手順</strong><br>
+                    1. アプリ内「設定」→「アカウント管理」<br>
+                    2. 「退会手続き」→注意事項確認<br>
+                    3. 「退会する」→完全削除</p>
+                    <p><span class="highlight">注意</span>：アカウント削除すると全データが完全消去され、復旧不可能です。</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ セクション：食事デート -->
+        <section class="faq-section" data-category="dating">
+            <h2 class="section-title">🍽️ 食事デート・相席ラウンジ連携</h2>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">「今日会いたい」機能とは何ですか？</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p><span class="highlight">D³独自の革新機能</span>で、同日中にデートしたい人同士をリアルタイムでマッチングします。</p>
+                    <p><strong>従来のマッチングアプリとの違い</strong><br>
+                    • 一般的なアプリ：数日〜数週間メッセージ交換→やっとデート<br>
+                    • D³：当日マッチング→平均2時間以内にデート決定</p>
+                    <p><strong>利用シーン例</strong><br>
+                    • 「今日の夜、急に時間ができた」<br>
+                    • 「週末のランチを一緒に楽しみたい」<br>
+                    • 「仕事帰りに軽く飲みたい」</p>
+                    <p>忙しい現代人に最適で、<strong>思い立った時にすぐ出会える</strong>のがD³最大の特徴です。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">食事デート機能の仕組みを教えてください</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>D³は<span class="highlight">お店選び・予約・日程調整を全て自動化</span>します。</p>
+                    <p><strong>自動化の流れ</strong><br>
+                    <strong>1. マッチング後分析</strong>：あなたの好み（和食・洋食等）とお相手の希望をAIが分析<br>
+                    <strong>2. 最適レストラン選定</strong>：立地・予算・雰囲気を考慮して自動選定<br>
+                    <strong>3. 予約完了</strong>：アプリが直接レストランに予約<br>
+                    <strong>4. 当日集合</strong>：指定時間に現地集合するだけ</p>
+                    <p><strong>メリット</strong><br>
+                    • 面倒な「どこで何を食べるか」の調整が一切不要<br>
+                    • デート場所に悩む時間がゼロ<br>
+                    • 純粋に相手との会話に集中可能</p>
+                    <p>これまでにない画期的なシステムです。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">相席ラウンジ「ORIENTAL LOUNGE」との違いは？</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>D³アプリとORIENTAL LOUNGEは<span class="highlight">コンセプトが異なる姉妹サービス</span>です。</p>
+                    <p><strong>D³アプリ（事前マッチング型）</strong><br>
+                    • 好みの相手を選んでからデート<br>
+                    • 「今日会いたい」で効率的マッチング<br>
+                    • 1対1の食事デート特化<br>
+                    • 事前に相手の情報を把握可能</p>
+                    <p><strong>ORIENTAL LOUNGE（偶然の出会い型）</strong><br>
+                    • 友達と行って偶然素敵な人と出会う<br>
+                    • その場でのリアルなコミュニケーション<br>
+                    • グループでの楽しい時間<br>
+                    • 予想外の出会いの可能性</p>
+                    <p>両方を使い分けることで<strong>「計画的な出会い」と「偶然の出会い」</strong>両方を楽しめ、出会いの幅が格段に広がります。</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ セクション：マッチング -->
+        <section class="faq-section" data-category="matching">
+            <h2 class="section-title">❤️ マッチング・メッセージのコツ</h2>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">マッチングしない場合の改善方法は？</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>以下のポイントを見直してください：</p>
+                    <p><strong>1. 写真の改善</strong><br>
+                    • 自然な笑顔の清潔感ある画像に変更<br>
+                    • 明るい場所での撮影<br>
+                    • 複数枚設定（メイン1枚+サブ2-3枚）</p>
+                    <p><strong>2. プロフィール文の充実</strong><br>
+                    • 趣味・価値観を具体的に記載<br>
+                    • 「美食好き」「新しいお店開拓」等、D³らしさをアピール<br>
+                    • ネガティブな内容は避ける</p>
+                    <p><strong>3. 活動度の向上</strong><br>
+                    • 「今日会いたい」機能を積極活用<br>
+                    • ログイン頻度を上げる（1日1回以上）<br>
+                    • いいね!の送信相手を広げる</p>
+                    <p><span class="highlight">D³は食事デート特化</span>なので、グルメ関連の趣味をアピールすると効果的です。</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ セクション：トラブル -->
+        <section class="faq-section" data-category="trouble">
+            <h2 class="section-title">🚨 トラブル対応・違反報告</h2>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="question-text">デート相手がドタキャンした場合はどうすればいいですか？</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>ドタキャンは残念ですが、以下の手順で対応してください：</p>
+                    <p><strong>1. 即座に対応</strong><br>
+                    • アプリ内で相手に連絡を取る<br>
+                    • 30分待っても連絡がない場合は帰宅</p>
+                    <p><strong>2. カスタマーサポートに連絡</strong><br>
+                    • アプリ内「お問い合わせ」から報告<br>
+                    • ドタキャンされた日時・相手の情報を記載</p>
+                    <p><strong>3. D³のサポート</strong><br>
+                    • <span class="highlight">ドタキャン被害者にはお詫びポイント付与</span><br>
+                    • 悪質なドタキャンユーザーは警告〜利用停止処分<br>
+                    • 予約したレストランのキャンセル料は運営が負担</p>
+                    <p>D³は健全な出会い環境を維持するため、ドタキャン防止に力を入れています。</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA セクション -->
+        <div class="cta-section">
+            <h2>D³で素敵な出会いを見つけよう</h2>
+            <p>「今日会いたい」気持ちがあれば、すぐに出会いが始まります</p>
+            <a href="#download" class="cta-button">無料でダウンロード</a>
+        </div>
+        
+        <!-- 関連リンク -->
+        <div class="related-links">
+            <h3>関連ページ</h3>
+            <ul>
+                <li><a href="/service">D³の機能詳細</a></li>
+                <li><a href="/price">ご利用料金</a></li>
+                <li><a href="/security">安心・安全の理由</a></li>
+                <li><a href="/terms">利用規約</a></li>
+                <li><a href="/privacy">プライバシーポリシー</a></li>
+                <li><a href="/safety_guideline">安心安全ガイドライン</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // FAQ アコーディオン機能
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isActive = question.classList.contains('active');
+                
+                // 他の開いている項目を閉じる
+                document.querySelectorAll('.faq-question').forEach(q => {
+                    q.classList.remove('active');
+                    q.nextElementSibling.classList.remove('active');
+                });
+                
+                // クリックした項目をトグル
+                if (!isActive) {
+                    question.classList.add('active');
+                    answer.classList.add('active');
+                }
+            });
+        });
+        
+        // カテゴリフィルタ機能
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // アクティブボタン切り替え
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.dataset.category;
+                const sections = document.querySelectorAll('.faq-section');
+                
+                sections.forEach(section => {
+                    if (category === 'all' || section.dataset.category === category) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 検索機能
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const questionText = item.querySelector('.question-text').textContent.toLowerCase();
+                const answerText = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (questionText.includes(searchTerm) || answerText.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // 検索中はカテゴリフィルタを無効化
+            if (searchTerm) {
+                document.querySelectorAll('.faq-section').forEach(section => {
+                    section.style.display = 'block';
+                });
+            }
+        });
+        
+        // ページ読み込み時に最初のFAQ項目を開く
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstQuestion = document.querySelector('.faq-question');
+            if (firstQuestion) {
+                firstQuestion.click();
+            }
+        });
+    </script>
+</body>
+</html>
